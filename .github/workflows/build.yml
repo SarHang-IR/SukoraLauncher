@@ -37,7 +37,9 @@ jobs:
           distribution: "temurin"
           java-version: 17
           cache: "gradle"
-
+      - name: Rename to Sukora
+        run: python3 rename_sukora.py
+      
       - name: Build release apk
         if: ${{ github.repository_owner == 'FCL-Team' && github.event_name != 'pull_request' }}
         run: |
