@@ -61,3 +61,12 @@ for path in glob.glob("FCL/src/main/java/**/*.*", recursive=True):
         with open(path, "w", encoding="utf-8") as f:
             f.write(new)
 print("announcement links replaced:", found)
+
+# گزارش برای پیدا کردن منبع اعلان
+for path in glob.glob("**/src/main/**/*.*", recursive=True):
+    if not path.endswith((".java", ".kt", ".xml", ".json")) or "/values-" in path:
+        continue
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        for number, line in enumerate(f, 1):
+            if re.search(r"announcement", line, re.I) and re.search(r"https?:|url", line, re.I):
+                print("ANNOUNCE", path, number, line.strip()[:200])
