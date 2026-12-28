@@ -1,0 +1,23 @@
+import glob, re
+
+# متن‌های «درباره»، مجوز و قدردانی دست نمی‌خورند تا نام سازنده‌ها بماند
+KEEP = re.compile(r"about|licen|thank|credit|sponsor|open_source", re.I)
+
+def rename(text):
+    text = re.sub(r"(?<![/\w])Fold ?Craft ?Launcher(?![/\w])", "Sukora Launcher", text)
+    return re.sub(r"(?<![\w/.\-@])FCL(?![\w/\-]|\.\w)", "Sukora", text)
+
+def fix(match):
+    head, name, body, tail = match.groups()
+    return match.group(0) if KEEP.search(name) else head + rename(body) + tail
+
+count = 0
+for path in glob.glob("**/src/main/res/values*/*.xml", recursive=True):
+    with open(path, encoding="utf-8") as f:
+        old = f.read()
+    new = re.sub(r'(<string\s+name="([^"]+)"[^>]*>)(.*?)(</string>)', fix, old, flags=re.S)
+    if new != old:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+        count += 1
+print("renamed in", count, "files")
