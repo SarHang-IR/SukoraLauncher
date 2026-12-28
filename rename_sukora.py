@@ -21,3 +21,18 @@ for path in glob.glob("**/src/main/res/values*/*.xml", recursive=True):
             f.write(new)
         count += 1
 print("renamed in", count, "files")
+
+# آیکون برنامه
+import os, shutil
+
+if os.path.exists("sukora_icon.png"):
+    os.makedirs("FCL/src/main/res/drawable-nodpi", exist_ok=True)
+    shutil.copy("sukora_icon.png", "FCL/src/main/res/drawable-nodpi/sukora_icon.png")
+    manifest = "FCL/src/main/AndroidManifest.xml"
+    with open(manifest, encoding="utf-8") as f:
+        text = f.read()
+    text, n = re.subn(r'(android:(?:icon|roundIcon)=)"@(?:mipmap/[^"]+|drawable/ic_launcher[^"]*)"',
+                      r'\1"@drawable/sukora_icon"', text)
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(text)
+    print("icon entries replaced:", n)
