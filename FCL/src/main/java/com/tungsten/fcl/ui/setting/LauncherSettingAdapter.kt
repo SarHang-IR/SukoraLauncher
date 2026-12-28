@@ -125,19 +125,12 @@ class LauncherSettingAdapter(
 
     private fun buildRows(): List<Row> {
         val config = ConfigHolder.config()
+        // 只显示 系统 / English / فارسی；languageIds 为 LocaleUtils 中原有的编号
+        val languageIds = listOf(0, 1, 5)
         val languageList = listOf(
             context.getString(R.string.settings_launcher_language_system),
             context.getString(R.string.settings_launcher_language_english),
-            context.getString(R.string.settings_launcher_language_simplified_chinese),
-            context.getString(R.string.settings_launcher_language_russian),
-            context.getString(R.string.settings_launcher_language_brazilian_portuguese),
-            context.getString(R.string.settings_launcher_language_persian),
-            context.getString(R.string.settings_launcher_language_ukrainian),
-            context.getString(R.string.settings_launcher_language_german),
-            context.getString(R.string.settings_launcher_language_traditional_chinese_hk),
-            context.getString(R.string.settings_launcher_language_japanese),
-            context.getString(R.string.settings_launcher_language_turkish),
-            context.getString(R.string.settings_launcher_language_traditional_chinese_tw)
+            context.getString(R.string.settings_launcher_language_persian)
         )
         val themeModeList = listOf(
             context.getString(R.string.settings_launcher_theme_mode_follow),
@@ -148,7 +141,7 @@ class LauncherSettingAdapter(
         return listOf(
             Row.SpinnerRow(
                 R.string.settings_launcher_language, languageList,
-                LocaleUtils.getLanguage(context), LauncherSettingTag.SPINNER_LANGUAGE,
+                languageIds.indexOf(LocaleUtils.getLanguage(context)).coerceAtLeast(0), LauncherSettingTag.SPINNER_LANGUAGE,
                 R.string.settings_launcher_language_desc,
             ),
             Row.SpinnerRow(
@@ -596,7 +589,9 @@ class LauncherSettingAdapter(
         binding.spinner.setItems(row.data)
         binding.spinner.setSelection(row.selection)
         binding.spinner.setOnItemSelectedListener { position, _ ->
-            listener.onSpinnerSelect(row.tag, position)
+            // 语言行需把显示位置换回原语言编号
+            val value = if (row.tag == LauncherSettingTag.SPINNER_LANGUAGE) listOf(0, 1, 5)[position] else position
+            listener.onSpinnerSelect(row.tag, value)
         }
     }
 
