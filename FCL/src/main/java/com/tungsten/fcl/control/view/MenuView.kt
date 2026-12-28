@@ -13,6 +13,7 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.bumptech.glide.Glide
@@ -118,7 +119,7 @@ class MenuView @JvmOverloads constructor(
                 })
         }
         if (!isGif && icon == null) {
-            icon = BitmapFactory.decodeResource(context.resources, R.drawable.img_app)
+            icon = context.applicationInfo.loadIcon(context.packageManager).toBitmap(256, 256)
         }
     }
 
