@@ -46,3 +46,18 @@ for name, value in (("default_theme_color", "#E8759F"), ("default_theme_color_da
 with open(colors, "w", encoding="utf-8") as f:
     f.write(text)
 print("sakura colors applied")
+
+# اعلان صفحه اصلی از مخزن خودمان خوانده شود
+MINE = "https://raw.githubusercontent.com/SarHang-IR/SukoraLauncher/HEAD/announcement.json"
+found = 0
+for path in glob.glob("FCL/src/main/java/**/*.*", recursive=True):
+    if not path.endswith((".java", ".kt")):
+        continue
+    with open(path, encoding="utf-8") as f:
+        old = f.read()
+    new, n = re.subn(r'"https?://[^"\n]*announcement[^"\n]*"', '"%s"' % MINE, old, flags=re.I)
+    if n:
+        found += n
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+print("announcement links replaced:", found)
