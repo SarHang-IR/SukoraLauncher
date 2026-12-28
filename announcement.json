@@ -1,0 +1,29 @@
+{
+  "id": 1000,
+  "significant": false,
+  "outdated": false,
+  "minVersion": -1,
+  "maxVersion": -1,
+  "specificLang": [],
+  "title": [
+    {
+      "lang": "fa",
+      "text": "🌸 Sakura Launcher"
+    },
+    {
+      "lang": "en",
+      "text": "🌸 Sakura Launcher"
+    }
+  ],
+  "date": "2026.12.28",
+  "content": [
+    {
+      "lang": "fa",
+      "text": "ساکورا یک لانچر برای اجرای ماینکرفت جاوا در اندروید است که با الهام از FCL و با ظاهری اختصاصی طراحی شده است. هدف ما ساخت محیطی ساده، زیبا و روان برای اجرای ماینکرفت و لذت بردن از آن است. ساکورا توسط SarHang توسعه داده می‌شود و همچنان در حال پیشرفت و دریافت امکانات جدید است. امیدواریم تجربه خوبی از ماینکرفت با ساکورا داشته باشید! ❤️\n\nDeveloper: SarHang\nInspired by: FCL\n\nلینک کانال: https://t.me/SarHang_exe\nآیدی تلگرام سرهنگ: https://t.me/SarHangDev"
+    },
+    {
+      "lang": "en",
+      "text": "Sakura is a launcher for running Minecraft: Java Edition on Android, inspired by FCL and designed with its own custom look. Our goal is to build a simple, beautiful and smooth environment for playing and enjoying Minecraft. Sakura is developed by SarHang and is still improving and getting new features. We hope you have a great Minecraft experience with Sakura! ❤️\n\nDeveloper: SarHang\nInspired by: FCL\n\nChannel: https://t.me/SarHang_exe\nSarHang on Telegram: https://t.me/SarHangDev"
+    }
+  ]
+}
