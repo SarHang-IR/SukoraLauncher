@@ -36,3 +36,13 @@ if os.path.exists("sukora_icon.png"):
     with open(manifest, "w", encoding="utf-8") as f:
         f.write(text)
     print("icon entries replaced:", n)
+
+# رنگ پیش‌فرض: صورتی ساکورا
+colors = "FCL/src/main/res/values/colors.xml"
+with open(colors, encoding="utf-8") as f:
+    text = f.read()
+for name, value in (("default_theme_color", "#E8759F"), ("default_theme_color_dark", "#D45A87")):
+    text = re.sub(r'(<color name="%s">)[^<]*(</color>)' % name, r"\g<1>%s\g<2>" % value, text)
+with open(colors, "w", encoding="utf-8") as f:
+    f.write(text)
+print("sakura colors applied")
