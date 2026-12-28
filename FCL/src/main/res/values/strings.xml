@@ -54,11 +54,11 @@
     <string name="plugin_miolibpatcher_asm">ASM backdoor</string>
     <string name="plugin_miolibpatcher_asm_desc">Removes the ASM 5.0.4 API check to support older mods like AE1 (affects all ASM 5.0.4 mods, use with caution)</string>
     <string name="plugin_env_config">Configure</string>
-    <string name="about_launcher" translatable="false">Fold Craft Launcher</string>
-    <string name="about_developer" translatable="false">FCL-Team</string>
+    <string name="about_launcher" translatable="false">Sukora Launcher</string>
+    <string name="about_developer" translatable="false">Contact SarHang</string>
     <string name="about_sponsor">Sponsor</string>
     <string name="about_source">Open Source</string>
-    <string name="about_desc">Fold Craft Launcher is an Android Minecraft Launcher, allows user to launch Minecraft: Java Edition on Android device.\n\nFold Craft Launcher is developed by FCL-Team.\n\nFold Craft Launcher\'s most features are modified based on HMCLCore.\n\nThe app borrows and quotes some codes of PojavLauncher and Boat, so if you are going to distribute this app, please follow GPL-v3 License.</string>
+    <string name="about_desc">Sukora Launcher is an Android launcher that lets you play Minecraft: Java Edition on your device.\n\nSukora is developed by SarHang and is a modified version of Fold Craft Launcher by FCL-Team.\n\nMost of its features are based on HMCLCore.\n\nThe app borrows and quotes some code from PojavLauncher and Boat, so if you distribute this app, please follow the GPL-v3 License.</string>
 
     <string name="account_add_server">Add Authentication Server</string>
     <string name="account_add_server_url">Server URL</string>
@@ -190,7 +190,7 @@
 
     <string name="community">Community</string>
     <string name="community_hint">Join our community to get latest version, report bugs, etc. Please follow the community rules if you join.</string>
-    <string name="community_discord" translatable="false">Discord</string>
+    <string name="community_discord" translatable="false">Telegram Channel</string>
     <string name="community_qq">QQ-Group</string>
 
     <string name="control_copy">Copy Layout</string>
